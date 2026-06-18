@@ -11,8 +11,8 @@ import argparse
 
 ## python gesture.py hand_model hand_landmarker.task gesture_model gesture_recognizer.task
 parser = argparse.ArgumentParser()
-parser.add_argument("hand_model")
-parser.add_argument("gesture_model")
+parser.add_argument("--hand_model")
+parser.add_argument("--gesture_model")
 
 
 args = parser.parse_args()

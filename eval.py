@@ -3,19 +3,21 @@ from mediapipe.tasks.python.vision.gesture_recognizer import GestureRecognizer
 import numpy as np
 from mediapipe_model_maker import gesture_recognizer
 import pathlib 
-import utils 
 from matplotlib import pyplot as plt
 import pandas as pd
 import tqdm
 
 import argparse
 
+def find_images(root: str | pathlib.Path) -> list[pathlib.Path]:
+    return list(pathlib.Path(root).glob("**/*.[jpJP][npNP][egEG]*"))
+
 
 
 parser = argparse.ArgumentParser()
-parser.add_argument("dataset_path")
-parser.add_argument("export_dir")
-parser.add_argument("model_name")
+parser.add_argument("--dataset_path")
+parser.add_argument("--export_dir")
+parser.add_argument("--model_name")
 
 args = parser.parse_args()
 
@@ -28,10 +30,10 @@ handparams = gesture_recognizer.HandDataPreprocessingParams(
 test_data = gesture_recognizer.Dataset.from_folder(
     str(dataset_test), handparams
 )
-testfiles = utils.find_images(dataset_test)
+testfiles = find_images(dataset_test)
 
 base_options = mp.tasks.BaseOptions(
-    model_asset_path=hparams.export_dir + "/" + args.exported_model
+    model_asset_path=hparams.export_dir + "/" + args.model_name
 )
 options = mp.tasks.vision.GestureRecognizerOptions(
     base_options=base_options, running_mode=mp.tasks.vision.RunningMode.IMAGE
@@ -40,8 +42,8 @@ options = mp.tasks.vision.GestureRecognizerOptions(
 
 test_samples = np.random.choice(np.asarray(testfiles), 10)
 
-with GestureRecognizer.create_from_options(options) as recognizer:
-    fig, axarr = utils.plot_recognizer_predictions(test_samples, recognizer, 5)
+#with GestureRecognizer.create_from_options(options) as recognizer:
+#    fig, axarr = plot_recognizer_predictions(test_samples, recognizer, 5)
 
 
 

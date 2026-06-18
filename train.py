@@ -5,13 +5,12 @@ assert tf.__version__.startswith('2')
 from mediapipe_model_maker import gesture_recognizer
 import argparse
 
-## python train.py dataset_path /home/chama/src/gesture-osc/train_gesture/data/images/train/ export_dir export_model  model_name osc_recognizer.task
 
 
 parser = argparse.ArgumentParser()
-parser.add_argument("dataset_path")
-parser.add_argument("export_dir")
-parser.add_argument("model_name")
+parser.add_argument("--dataset_path")
+parser.add_argument("--export_dir")
+parser.add_argument("--model_name")
 
 
 args = parser.parse_args()
@@ -33,7 +32,7 @@ train_data, rest_data = data.split(0.8)
 validation_data, test_data = rest_data.split(0.5)
 
 hparams = gesture_recognizer.HParams(
-    export_dir= args.export_model,
+    export_dir= args.export_dir,
     batch_size=32,
     epochs=30,
     shuffle=True,
